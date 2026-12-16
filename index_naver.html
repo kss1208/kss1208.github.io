@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강성식의 작업실</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e3e7ed;
+      --border-strong: #d0d7de;
+      --text: #1e1e23;
+      --muted: #666c75;
+      --naver: #03c75a;
+      --naver-hover: #02b350;
+      --naver-soft: #e8fbf0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    body.dark {
+      --bg: #121417;
+      --surface: #1b1e23;
+      --surface-alt: #22262d;
+      --border: #2c313a;
+      --border-strong: #3b424e;
+      --text: #f1f3f5;
+      --muted: #9aa2b1;
+      --naver: #03c75a;
+      --naver-hover: #14d86b;
+      --naver-soft: rgba(3, 199, 90, 0.14);
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 48px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 2px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .n-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--naver);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .theme-btn:hover {
+      border-color: var(--naver);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--naver);
+      border-radius: 999px;
+      padding: 6px 8px 6px 20px;
+      box-shadow: var(--shadow);
+      gap: 8px;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+    .search-btn {
+      background: var(--naver);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .search-btn:hover {
+      background: var(--naver-hover);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-top: 3px solid var(--naver);
+    }
+    .clock {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .date {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .greeting-pill {
+      background: var(--naver-soft);
+      color: var(--naver);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--naver);
+      display: inline-block;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .shortcut {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .shortcut:hover {
+      border-color: var(--naver);
+      background: var(--naver-soft);
+    }
+    .shortcut span.arrow {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 128px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--naver);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+    @media (max-width: 540px) {
+      .clock { font-size: 28px; }
+      .greeting-pill { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-group">
+        <span class="n-badge">N</span>
+        <span class="brand-title">강성식의 작업실</span>
+      </div>
+      <button class="theme-btn" id="themeToggle">다크 모드</button>
+    </div>
+
+    <form class="search-box" id="naverSearchForm" action="https://search.naver.com/search.naver" method="get" target="_blank" rel="noopener">
+      <input type="text" name="query" id="searchInput" placeholder="네이버 검색어를 입력하세요" autocomplete="off" />
+      <button class="search-btn" type="submit">검색</button>
+    </form>
+
+    <section class="card hero-card">
+      <div>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date">2026년 1월 1일 목요일</div>
+      </div>
+      <div class="greeting-pill" id="greeting">오늘도 무사한 하루에 감사합니다.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="dot"></span>자주 찾는 서비스</div>
+        <div class="card-sub">바로가기</div>
+      </div>
+      <div class="shortcuts">
+        <a class="shortcut" href="https://www.naver.com" target="_blank" rel="noopener"><span>네이버 홈</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://mail.naver.com" target="_blank" rel="noopener"><span>네이버 메일</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://cafe.naver.com" target="_blank" rel="noopener"><span>네이버 카페</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://blog.naver.com" target="_blank" rel="noopener"><span>네이버 블로그</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://map.naver.com" target="_blank" rel="noopener"><span>네이버 지도</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://drive.google.com" target="_blank" rel="noopener"><span>구글 드라이브</span><span class="arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="dot"></span>작업 메모</div>
+        <div class="card-sub" id="memoStatus">브라우저 자동 저장</div>
+      </div>
+      <textarea id="memo" placeholder="오늘 할 일이나 간단한 메모를 남겨보세요..."></textarea>
+    </section>
+
+    <footer>&copy; 2026 강성식의 작업실</footer>
+  </div>
+
+  <script>
+    const clockEl = document.getElementById('clock');
+    const dateEl = document.getElementById('date');
+    const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+    function updateTime() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${h}:${m}:${s}`;
+
+      const y = now.getFullYear();
+      const mo = now.getMonth() + 1;
+      const d = now.getDate();
+      const day = days[now.getDay()];
+      dateEl.textContent = `${y}년 ${mo}월 ${d}일 ${day}`;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    const memoEl = document.getElementById('memo');
+    const statusEl = document.getElementById('memoStatus');
+    memoEl.value = localStorage.getItem('sungsik_studio_memo') || '';
+    memoEl.addEventListener('input', () => {
+      localStorage.setItem('sungsik_studio_memo', memoEl.value);
+      statusEl.textContent = '저장 완료';
+      clearTimeout(window.__memoTimer);
+      window.__memoTimer = setTimeout(() => {
+        statusEl.textContent = '브라우저 자동 저장';
+      }, 1000);
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    if (localStorage.getItem('sungsik_studio_theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '라이트 모드';
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeBtn.textContent = isDark ? '라이트 모드' : '다크 모드';
+      localStorage.setItem('sungsik_studio_theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
