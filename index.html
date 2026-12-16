@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY SPACE</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #262b36;
+      --text: #eef1f6;
+      --muted: #8e97a8;
+      --accent: #4f8cff;
+      --accent-hover: #6ba0ff;
+    }
+    body.light {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #e2e6ee;
+      --text: #181c24;
+      --muted: #687385;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 2px;
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .clock {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .date {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .greeting {
+      font-size: 15px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .link-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--accent);
+    }
+    .status {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+    @media (max-width: 520px) {
+      .clock { font-size: 34px; }
+      .greeting { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">PERSONAL ARCHIVE</div>
+      <button class="theme-btn" id="themeToggle">라이트 모드</button>
+    </header>
+
+    <section class="card hero">
+      <div>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date">2026년 1월 1일 목요일</div>
+      </div>
+      <div class="greeting" id="greeting">오늘도 좋은 하루 되세요</div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">QUICK LINKS</div>
+      <div class="links-grid">
+        <a class="link-item" href="https://www.google.com" target="_blank" rel="noopener">Google</a>
+        <a class="link-item" href="https://www.naver.com" target="_blank" rel="noopener">Naver</a>
+        <a class="link-item" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+        <a class="link-item" href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>QUICK MEMO</span>
+        <span class="status" id="memoStatus">자동 저장됨</span>
+      </div>
+      <textarea id="memo" placeholder="간단한 메모를 적어두면 이 브라우저에 자동 저장됩니다..."></textarea>
+    </section>
+
+    <footer>&copy; 2026 Personal Space</footer>
+  </div>
+
+  <script>
+    const clockEl = document.getElementById('clock');
+    const dateEl = document.getElementById('date');
+    const greetingEl = document.getElementById('greeting');
+    const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+    function updateTime() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${h}:${m}:${s}`;
+
+      const y = now.getFullYear();
+      const mo = now.getMonth() + 1;
+      const d = now.getDate();
+      const day = days[now.getDay()];
+      dateEl.textContent = `${y}년 ${mo}월 ${d}일 ${day}`;
+
+      const hr = now.getHours();
+      if (hr < 12) greetingEl.textContent = '좋은 아침입니다';
+      else if (hr < 18) greetingEl.textContent = '편안한 오후 보내세요';
+      else greetingEl.textContent = '수고한 하루, 편안한 저녁 되세요';
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    // Memo local storage
+    const memoEl = document.getElementById('memo');
+    const statusEl = document.getElementById('memoStatus');
+    memoEl.value = localStorage.getItem('my_personal_memo') || '';
+    memoEl.addEventListener('input', () => {
+      localStorage.setItem('my_personal_memo', memoEl.value);
+      statusEl.textContent = '저장 완료';
+      setTimeout(() => { statusEl.textContent = '자동 저장됨'; }, 1000);
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    if (localStorage.getItem('my_theme') === 'light') {
+      document.body.classList.add('light');
+      themeBtn.textContent = '다크 모드';
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      themeBtn.textContent = isLight ? '다크 모드' : '라이트 모드';
+      localStorage.setItem('my_theme', isLight ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
