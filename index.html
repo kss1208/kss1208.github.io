@@ -211,6 +211,13 @@
     .card-sub.saved { color: var(--accent); }
 
     .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .card.d2 { background: linear-gradient(160deg, rgba(200, 30, 30, 0.07), transparent 45%), var(--surface); }
+    .d2-mark {
+      display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px;
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fde68a;
+      font: 800 11px/1 Georgia, "Times New Roman", serif; letter-spacing: 0.02em;
+    }
+    .shortcut .ico { font-size: 13px; letter-spacing: -0.04em; }
     .shortcut .ico.gemini { background: linear-gradient(135deg, #4f8bff, #9b5cff 60%, #ff6fae); }
 
     /* ── 뉴스 ── */
@@ -244,7 +251,7 @@
     .news-skel { height: 46px; margin: 8px 0; border-radius: 10px; background: linear-gradient(90deg, var(--border), var(--surface-alt), var(--border)); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
     @keyframes shimmer { to { background-position: -200% 0; } }
     .news-empty { grid-column: 1 / -1; padding: 18px 2px; font-size: 13px; color: var(--muted); }
-    .news-more { display: flex; gap: 16px; justify-content: flex-end; margin-top: 12px; }
+    .news-more { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: flex-end; margin-top: 12px; }
     .news-more a { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; }
     .news-more a:hover { color: var(--accent); }
     .shortcut {
@@ -381,6 +388,21 @@
       </div>
     </section>
 
+    <section class="card rise d2">
+      <div class="card-head">
+        <div class="card-title"><span class="d2-mark">II</span>디아블로2</div>
+        <div class="card-sub">레저렉션 · 거래 · 정보</div>
+      </div>
+      <div class="shortcuts">
+        <a class="shortcut" href="https://tradia.me/diablo2/" target="_blank" rel="noopener" style="--c:#c81e1e"><span class="ico">T</span><span class="label">트레디아</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://diablo2.blizzard.com/ko-kr/" target="_blank" rel="noopener" style="--c:#7f1d1d"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6Z"/></svg></span><span class="label">D2R 공식</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://diablo2.inven.co.kr/" target="_blank" rel="noopener" style="--c:#e8590c"><span class="ico">IV</span><span class="label">인벤 디아2</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://traderie.com/diablo2resurrected" target="_blank" rel="noopener" style="--c:#0f766e"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><span class="label">Traderie</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://maxroll.gg/d2" target="_blank" rel="noopener" style="--c:#ea580c"><span class="ico">M</span><span class="label">Maxroll 빌드</span><span class="arrow">↗</span></a>
+        <a class="shortcut" href="https://diablo2.io/" target="_blank" rel="noopener" style="--c:#57534e"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg></span><span class="label">diablo2.io 사전</span><span class="arrow">↗</span></a>
+      </div>
+    </section>
+
     <section class="card rise">
       <div class="card-head">
         <div class="card-title">오늘의 뉴스</div>
@@ -391,6 +413,7 @@
       <div class="news-more">
         <a href="https://news.naver.com" target="_blank" rel="noopener">네이버 뉴스 더보기 ↗</a>
         <a href="https://news.daum.net" target="_blank" rel="noopener">다음 뉴스 더보기 ↗</a>
+        <a href="https://news.nate.com" target="_blank" rel="noopener">네이트 뉴스 더보기 ↗</a>
       </div>
     </section>
 
