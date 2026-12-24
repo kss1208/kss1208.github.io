@@ -1,0 +1,76 @@
+name: Update news
+
+# 연합뉴스 공식 RSS에서 제목·링크·시각만 받아 news.json으로 저장합니다.
+# 연합뉴스 RSS는 비상업적·개인 용도로만 허용됩니다: https://www.yna.co.kr/rss/index
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch headlines
+        shell: python
+        run: |
+          import json, sys, urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
+
+          TOPICS = ['news', 'economy', 'industry', 'international', 'entertainment', 'sports']
+          try:
+              with open('news.json', encoding='utf-8') as f:
+                  topics = json.load(f)['topics']
+          except (OSError, ValueError, KeyError):
+              topics = {}
+
+          failed = []
+          for topic in TOPICS:
+              try:
+                  req = urllib.request.Request(
+                      f'https://www.yna.co.kr/rss/{topic}.xml',
+                      headers={'User-Agent': 'personal-homepage-rss/1.0'})
+                  with urllib.request.urlopen(req, timeout=30) as res:
+                      root = ET.fromstring(res.read())
+                  items, seen = [], set()
+                  for it in root.iter('item'):
+                      title = (it.findtext('title') or '').strip()
+                      link = (it.findtext('link') or '').strip()
+                      if not title or title in seen or not link.startswith('https://www.yna.co.kr/'):
+                          continue
+                      seen.add(title)
+                      date = parsedate_to_datetime(it.findtext('pubDate')).astimezone(timezone.utc)
+                      items.append({'title': title, 'link': link, 'date': date.strftime('%Y-%m-%dT%H:%M:%SZ')})
+                  if not items:
+                      raise ValueError('no items')
+                  items.sort(key=lambda i: i['date'], reverse=True)
+                  topics[topic] = items[:8]
+                  print(topic, 'ok', len(items))
+              except Exception as e:
+                  failed.append(topic)
+                  print(topic, 'FAILED', repr(e))
+
+          if len(failed) == len(TOPICS):
+              sys.exit('all feeds failed; keeping the previous news.json')
+          data = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'topics': topics}
+          with open('news.json', 'w', encoding='utf-8') as f:
+              json.dump(data, f, ensure_ascii=False, indent=1)
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update news"
+          git pull --rebase
+          git push
