@@ -555,27 +555,21 @@
       renderTheme();
     });
 
-    /* ── 오늘의 뉴스 (Google 뉴스 한국판 RSS) ── */
+    /* ── 오늘의 뉴스 (연합뉴스 공식 RSS → GitHub Actions가 1시간마다 news.json 갱신) ── */
     const NEWS_TOPICS = [
-      ['주요', ''],
-      ['경제', 'BUSINESS'],
-      ['IT·과학', 'TECHNOLOGY'],
-      ['세계', 'WORLD'],
-      ['연예', 'ENTERTAINMENT'],
-      ['스포츠', 'SPORTS'],
+      ['최신', 'news'],
+      ['경제', 'economy'],
+      ['산업·IT', 'industry'],
+      ['세계', 'international'],
+      ['연예', 'entertainment'],
+      ['스포츠', 'sports'],
     ];
+    const NEWS_URL = 'https://raw.githubusercontent.com/kss1208/kss1208.github.io/main/news.json';
     const newsTabs = document.getElementById('newsTabs');
     const newsList = document.getElementById('newsList');
     const newsStatus = document.getElementById('newsStatus');
-    let newsReq = 0;
+    let newsData = null, newsTopic = 'news';
 
-    function feedUrl(topic) {
-      const q = 'hl=ko&gl=KR&ceid=KR:ko';
-      const rss = topic
-        ? `https://news.google.com/rss/headlines/section/topic/${topic}?${q}`
-        : `https://news.google.com/rss?${q}`;
-      return 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
-    }
     function timeAgo(d) {
       const m = Math.max(0, Math.round((Date.now() - d) / 60000));
       if (m < 1) return '방금';
@@ -601,39 +595,21 @@
         a.append(t, meta); li.appendChild(a); newsList.appendChild(li);
       });
     }
-    async function loadNews(topic) {
-      const id = ++newsReq;
-      [...newsTabs.children].forEach(b => b.setAttribute('aria-selected', String(b.dataset.topic === topic)));
-      const key = 'sungsik_news_' + (topic || 'TOP');
+    function showNews() {
+      [...newsTabs.children].forEach(b => b.setAttribute('aria-selected', String(b.dataset.topic === newsTopic)));
+      if (!newsData) return;
+      renderNews((newsData.topics[newsTopic] || []).map(i => ({ ...i, source: '연합뉴스', date: new Date(i.date) })));
+      newsStatus.textContent = `연합뉴스 · ${timeAgo(new Date(newsData.updated))} 업데이트`;
+    }
+    async function loadNews() {
+      if (!newsData) newsList.innerHTML = '<li class="news-skel"></li>'.repeat(6);
       try {
-        const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
-        if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
-          renderNews(cached.items.map(i => ({ ...i, date: new Date(i.date) })));
-          newsStatus.textContent = `${timeAgo(cached.at)} 업데이트`;
-          return;
-        }
-      } catch (e) {}
-      newsStatus.textContent = '불러오는 중…';
-      newsList.innerHTML = '<li class="news-skel"></li>'.repeat(6);
-      try {
-        const res = await fetch(feedUrl(topic));
-        const data = await res.json();
-        if (id !== newsReq) return;
-        if (data.status !== 'ok') throw new Error(data.message || 'feed error');
-        const items = (data.items || []).map(i => {
-          const m = i.title.match(/^(.*)\s-\s([^-]+)$/);
-          return {
-            title: m ? m[1].trim() : i.title,
-            source: m ? m[2].trim() : '',
-            link: i.link,
-            date: new Date(i.pubDate.replace(' ', 'T') + 'Z'),
-          };
-        }).sort((a, b) => b.date - a.date).slice(0, 8);
-        renderNews(items);
-        newsStatus.textContent = '방금 업데이트';
-        try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), items })); } catch (e) {}
+        const res = await fetch(NEWS_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        newsData = await res.json();
+        showNews();
       } catch (e) {
-        if (id !== newsReq) return;
+        if (newsData) return;
         renderNews([]);
         newsStatus.textContent = '불러오기 실패';
       }
@@ -642,10 +618,12 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'news-tab'; b.role = 'tab';
       b.dataset.topic = topic; b.textContent = label;
-      b.addEventListener('click', () => loadNews(topic));
+      b.addEventListener('click', () => { newsTopic = topic; showNews(); });
       newsTabs.appendChild(b);
     });
-    loadNews('');
+    showNews();
+    loadNews();
+    setInterval(loadNews, 10 * 60 * 1000);
 
     /* ── 단축키: / 누르면 검색창 ── */
     const searchInput = document.getElementById('searchInput');
